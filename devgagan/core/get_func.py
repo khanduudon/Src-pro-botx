@@ -43,14 +43,30 @@ from pyrogram.enums import ParseMode
 from telethon.tl.types import DocumentAttributeVideo
 
 # Clean filename helper
+
+
 def clean_filename(text):
     if not text:
         return "file"
-    # Normalize unicode and strip non-ASCII
-    text = unicodedata.normalize("NFKD", text)
-    text = re.sub(r'[^\w\s.-]', '', text)  # Remove special chars/emojis
-    text = re.sub(r'[_\s\-]+', ' ', text)  # Normalize spacing
+
+    # Normalize to separate combined accents
+    text = unicodedata.normalize("NFKC", text)
+
+    # Remove emojis and unwanted symbols (but keep letters from all scripts)
+    text = ''.join(
+        char for char in text
+        if not unicodedata.category(char).startswith('S')  # Symbols (includes emojis)
+        and not unicodedata.category(char).startswith('C')  # Other (control chars, etc.)
+        and not unicodedata.category(char).startswith('P')  # Punctuation
+        or char in ['.', '-', '_']  # keep basic filename-safe symbols
+    )
+
+    # Normalize spaces, dashes, underscores
+    text = re.sub(r'[_\s\-]+', ' ', text)
+
+    # Final strip
     return text.strip()
+
 
 
 def thumbnail(sender):
@@ -75,7 +91,7 @@ collection = db[COLLECTION_NAME]
 
 if STRING:
     from devgagan import pro
-    print("App imported from devgagan.")
+    print("App imported")
 else:
     pro = None
     print("STRING is not available. 'app' is set to None.")
