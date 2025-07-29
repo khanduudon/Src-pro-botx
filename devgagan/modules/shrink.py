@@ -98,7 +98,7 @@ async def token_handler(client, message):
                 "🔐 **Private channel post?**\n"
                 "➤ First do /login to save posts from Private Channel\n\n"
                 "💡 Need help? Send /guide\n For More Features Use /settings 😉 \n\n"
-                ">⚡ Contact Owner: @CHOSEN_ONEx"
+                ">⚡ Contact Owner: @CHOSEN_ONEx_bot"
             ),
             reply_markup=keyboard,  # ✅ fixed here
             message_effect_id=5104841245755180586
