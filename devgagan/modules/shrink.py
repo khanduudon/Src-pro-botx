@@ -77,7 +77,7 @@ async def token_handler(client, message):
     if len(message.command) <= 1:
         image_url = "https://freeimage.host/i/F5dGOsj"  # must end with .jpg/.png etc.
         join_button = InlineKeyboardButton("✈️ Main Channel", url="https://t.me/II_LevelUP_II")
-        premium = InlineKeyboardButton("🦋 Contact Owner", url="https://t.me/Chosen_Onex")
+        premium = InlineKeyboardButton("🦋 Contact Owner", url="https://t.me/Chosen_Onex_bot")
         keyboard = InlineKeyboardMarkup([
             [join_button],
             [premium]
@@ -97,7 +97,7 @@ async def token_handler(client, message):
                 "> 💠 Use /batch For Bulk Forwarding...💀\n"
                 "🔐 **Private channel post?**\n"                
                 "➤ First do /login to save posts from Private Channel\n\n"
-                "💎 **Get Premium /plan**\n"
+                "💎 **Get Premium /plans**\n"
                 "💡 Need help? Send /guide\n For More Features Use /settings 😉 \n\n"
                 ">⚡ Contact Owner: @CHOSEN_ONEx_bot"
             ),
