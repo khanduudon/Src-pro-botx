@@ -189,7 +189,7 @@ async def terms(client, message):
     await message.reply_text(terms_text, reply_markup=buttons)
  
  
-@app.on_message(filters.command("plan") & filters.private)
+@app.on_message(filters.command("plans") & filters.private)
 async def plan(client, message):
     plan_text = (
         "💎 **Upgrade to Premium** 💎\n\n"
@@ -219,10 +219,11 @@ async def plan(client, message):
         "🏆 **Monthly Plan**\n"
         "💰 Price: ₹90 / $1.20 USDT\n"
         "⏳ Validity: 30 days\n"
-        "🎥 Extract unlimited videos\n\n"
+        "🎥 Extract unlimited videos\n"
         "⚡ High Speed 🚀\n"
-
-        "📲 To Upgrade: Contact @CHOSEN_ONEx_bot"
+        "═══════════════════"
+        "💰 Better Plans Then others 💯\n\n"
+        "📲 To Upgrade: Contact @CHOSEN_ONEx_bot\n\n"
         "💳 Payment via UPI, Amazon Gift Card or USDT\n"
         
     )
@@ -231,7 +232,7 @@ async def plan(client, message):
     buttons = InlineKeyboardMarkup(
         [
             [InlineKeyboardButton("📜 See Terms", callback_data="see_terms")],
-            [InlineKeyboardButton("💬 Contact Now", url="https://t.me/GeniusJunctionX")],
+            [InlineKeyboardButton("💬 Contact Now", url="https://t.me/CHOSEN_ONEx_bot")],
         ]
     )
     await message.reply_text(plan_text, reply_markup=buttons)
