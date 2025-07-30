@@ -95,8 +95,9 @@ async def token_handler(client, message):
                 "➤ Just **send me the post link** if it's Public\n"
                 "🔓 I'll send that post(s) to you.\n\n"
                 "> 💠 Use /batch For Bulk Forwarding...💀\n"
-                "🔐 **Private channel post?**\n"
+                "🔐 **Private channel post?**\n"                
                 "➤ First do /login to save posts from Private Channel\n\n"
+                "💎 **Get Premium /plan**\n"
                 "💡 Need help? Send /guide\n For More Features Use /settings 😉 \n\n"
                 ">⚡ Contact Owner: @CHOSEN_ONEx_bot"
             ),
