@@ -701,7 +701,7 @@ async def send_media_message(app, target_chat_id, msg, caption, topic_id):
 
 
 
-CUSTOM_EMOJIS = ["🍁", "🍀", "👑", "✨", "🦋", "🌟", "💖"]
+#CUSTOM_EMOJIS = ["🍁", "🍀", "👑", "✨", "🦋", "🌟", "💖"]
 
 def replace_fancy_and_emoji(text: str) -> str:
     """
@@ -732,7 +732,7 @@ def format_caption(original_caption, sender, custom_caption):
         original_caption = ""
 
     # ✅ Clean fancy characters and replace emojis
-    original_caption = replace_fancy_and_emoji(original_caption)
+    #original_caption = replace_fancy_and_emoji(original_caption)
 
     # ✅ Remove all hashtags like #Movie
     original_caption = re.sub(r'#\S+', '', original_caption)
