@@ -41,6 +41,7 @@ import unicodedata
 from datetime import datetime
 from pyrogram.enums import ParseMode
 from telethon.tl.types import DocumentAttributeVideo
+import random
 
 # Clean filename helper
 
@@ -699,12 +700,6 @@ async def send_media_message(app, target_chat_id, msg, caption, topic_id):
         return await app.send_message(target_chat_id, f"❌ Failed to send media.\n\nError: `{e}`")
 
 
-import re
-import unicodedata
-
-import re
-import random
-import unicodedata
 
 CUSTOM_EMOJIS = ["🍁", "🍀", "👑", "✨", "🦋", "🌟", "💖"]
 
@@ -778,11 +773,8 @@ def format_caption(original_caption, sender, custom_caption):
 
     # ✅ Symbol replacements
     original_caption = original_caption.replace("[", "〘").replace("]", "〙")
-    original_caption = original_caption.replace("📕", "🍁")
+    original_caption = original_caption.replace("📕", "📙")
     original_caption = original_caption.replace("📽️", "🍀")
-
-    # ✅ Final whitespace cleanup
-    original_caption = re.sub(r'\s+', ' ', original_caption).strip()
 
     # ✅ Append custom caption if exists
     if custom_caption:
@@ -1187,58 +1179,49 @@ async def handle_large_file(file, sender, edit, caption):
         gc.collect()
         return
 
-import re
-import unicodedata
 
 def strip_unicode_junk(text: str) -> str:
+    """Remove stylized junk but preserve Indian language text and matras like ી િ ુ ે ા ૂ ૌ."""
     clean = []
     for char in text:
         codepoint = ord(char)
         name = unicodedata.name(char, "")
 
-        # ✅ Preserve Indian scripts: Hindi (Devanagari), Gujarati, Telugu, etc.
+        # ✅ Preserve Gujarati & Indian scripts including matras
         if (
             0x0900 <= codepoint <= 0x097F or  # Devanagari
             0x0A80 <= codepoint <= 0x0AFF or  # Gujarati
             0x0980 <= codepoint <= 0x09FF or  # Bengali
             0x0B80 <= codepoint <= 0x0BFF or  # Tamil
+            0x0C00 <= codepoint <= 0x0C7F or  # Telugu
             0x0C80 <= codepoint <= 0x0CFF or  # Kannada
-            0x0D00 <= codepoint <= 0x0D7F or  # Malayalam
-            0x0C00 <= codepoint <= 0x0C7F     # Telugu
+            0x0D00 <= codepoint <= 0x0D7F     # Malayalam
         ):
             clean.append(char)
             continue
 
-        # ✅ Allow basic Latin letters (but skip stylized)
-        if 'LATIN' in name and not any(x in name for x in ['BOLD', 'ITALIC', 'SCRIPT', 'FRAKTUR', 'DOUBLE-STRUCK']):
-            clean.append(char)
-            continue
-
-        # ✅ Allow safe symbols (basic filename characters)
-        if char.isdigit() or char in (' ', '.', '-', '_', '(', ')', '[', ']'):
-            clean.append(char)
-            continue
-
-        # ❌ Skip emojis, stylized text, etc.
-        if any(x in name for x in [
-            'EMOJI', 'SYMBOL', 'DINGBAT', 'FRAKTUR', 'DOUBLE-STRUCK', 'SCRIPT', 'TAG',
-            'CIRCLED', 'SQUARED', 'HEART', 'BLACK', 'MODIFIER', 'BOLD', 'ITALIC'
-        ]) or (
-            0x1F000 <= codepoint <= 0x1FAFF or
-            0x13000 <= codepoint <= 0x1342F
+        # ✅ Preserve basic Latin and digits
+        if (
+            0x0020 <= codepoint <= 0x007E or
+            0x00A0 <= codepoint <= 0x00FF
         ):
+            if any(x in name for x in [
+                'BOLD', 'ITALIC', 'SCRIPT', 'FRAKTUR', 'DOUBLE-STRUCK', 'CIRCLED', 'TAG'
+            ]):
+                continue
+            clean.append(char)
             continue
 
-        # 🟢 If not suspicious, allow
-        clean.append(char)
+        # ✅ Allow some safe symbols
+        if char in (' ', '.', '-', '_', '(', ')', '[', ']'):
+            clean.append(char)
 
-    # Normalize spacing
     result = ''.join(clean)
-    result = re.sub(r'[_\s\-]+', ' ', result)  # Clean up extra underscores/dashes
-    result = re.sub(r'[^\w\s.\-()\[\]]', '', result)  # Allow alphanumeric + few safe symbols
+
+    # 🧼 Normalize spacing (convert multiple dashes/underscores/spaces)
+    result = re.sub(r'[ \-_]+', ' ', result)
 
     return result.strip()
-
 
 
 # ✅ Clean rename function with junk filter
