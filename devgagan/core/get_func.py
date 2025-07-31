@@ -873,24 +873,10 @@ async def send_settings_message(chat_id, user_id):
         [Button.inline("‼️ Remove Words 🗑️", b'delete')],
         [Button.inline("🖼️ Set Thumbnail", b'setthumb'), Button.inline("🧲 Remove Thumbnail", b'remthumb')],
         [Button.inline("📤 Upload Method", b'uploadmethod'), Button.inline("⛔ Logout", b'logout')],
-        [Button.inline("♻️ Reset All Settings 🗑️", b'reset')],
+        [Button.inline("♻️ Reset All Settings ☢️", b'reset')],
         [Button.url("💞 Contact Owner 🦋", "https://t.me/Chosen_Onex_bot")]
     ]
-
-    await app.send_message(
-        chat_id,
-        text="⚙️ **Bot Settings Panel**",
-        reply_markup=Markup(buttons)
-    )
-
-
-    await app.send_message(
-        chat_id,
-        text="⚙️ **Bot Settings Panel**",
-        reply_markup=Markup(buttons)
-    )
-
-
+    
     await gf.send_file(
         chat_id,
         file=SET_PIC,
