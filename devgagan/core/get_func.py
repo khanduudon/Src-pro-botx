@@ -749,11 +749,11 @@ def format_caption(original_caption, sender, custom_caption):
 
     # ✅ Replace "Extracted By" with custom credit
     original_caption = re.sub(
-    r'(📩)?\s*<u>?\s*(Extracted[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
-    r'📩 Extracted By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
-    original_caption,
-    flags=re.IGNORECASE
-    )
+        r'(📩)?\s*<u>?\s*(Extracted[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
+        r'📩 Extracted By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
+        original_caption,
+        flags=re.IGNORECASE
+        )
 
 
     # ✅ Replace "Downloaded By" with bot handle
@@ -765,11 +765,11 @@ def format_caption(original_caption, sender, custom_caption):
     )
     
     original_caption = re.sub(
-    r'(⏫)?\s*<u>?\s*(Uploaded[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
-    r'⏫ Uploaded By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
-    original_caption,
-    flags=re.IGNORECASE
-    )
+        r'(⏫)?\s*<u>?\s*(Uploaded[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
+        r'⏫ Uploaded By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
+        original_caption,
+        flags=re.IGNORECASE
+        )
 
     # 🔁 Delete unwanted words
     for word in delete_words:
