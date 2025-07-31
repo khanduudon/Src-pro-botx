@@ -350,7 +350,7 @@ async def get_msg(userbot, sender, edit_id, msg_link, i, message):
             if chat in saved_channel_ids:
                 await app.edit_message_text(
                     message.chat.id, edit_id,
-                    "This channel is protected by **__CHOSEN ONE ⚝__💀**.\Kya Be... Humare Bot Se Humara Hi Content Nikalega 🌝 Kahi Or Try Kar 😘"
+                    "This channel is protected by **__CHOSEN ONE ⚝__💀**.\Kya Be... Hamara Hi Content Nikalega 🌝 Kahi Or Try Kar 😘"
                 )
                 return
             
@@ -749,11 +749,12 @@ def format_caption(original_caption, sender, custom_caption):
 
     # ✅ Replace "Extracted By" with custom credit
     original_caption = re.sub(
-        r'(?:<u>)?(Extracted[\s_]*By\s*[➤:>–\-]*\s*)([^\n<]*)(?:</u>)?',
-        r'\1Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
-        original_caption,
-        flags=re.IGNORECASE
+    r'(📩)?\s*<u>?\s*(Extracted[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
+    r'📩 Extracted By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
+    original_caption,
+    flags=re.IGNORECASE
     )
+
 
     # ✅ Replace "Downloaded By" with bot handle
     original_caption = re.sub(
@@ -761,6 +762,13 @@ def format_caption(original_caption, sender, custom_caption):
         r'\1@Src_pro_bot',
         original_caption,
         flags=re.IGNORECASE
+    )
+    
+    original_caption = re.sub(
+    r'(⏫)?\s*<u>?\s*(Uploaded[\s_]*By)\s*[➤:>–\-]*\s*[^<\n]+</u>?',
+    r'⏫ Uploaded By ➤ Sᴛꪮʟᴇɴ Hᴀᴘᴘɪɴᴇss',
+    original_caption,
+    flags=re.IGNORECASE
     )
 
     # 🔁 Delete unwanted words
@@ -773,7 +781,7 @@ def format_caption(original_caption, sender, custom_caption):
 
     # ✅ Symbol replacements
     original_caption = original_caption.replace("[", "〘").replace("]", "〙")
-    original_caption = original_caption.replace("📕", "📙")
+    original_caption = original_caption.replace("📕", "📓")
     original_caption = original_caption.replace("📽️", "🍀")
 
     # ✅ Append custom caption if exists
@@ -791,6 +799,7 @@ def load_user_data(user_id, key, default_value=None):
         user_data = collection.find_one({"_id": user_id})
         return user_data.get(key, default_value) if user_data else default_value
     except Exception as e:
+     
         print(f"Error loading {key}: {e}")
         return default_value
 
@@ -850,7 +859,7 @@ get_user_caption_preference = lambda user_id: user_caption_preferences.get(str(u
 sessions = {}
 m = None
 SET_PIC = "settings.jpg"
-MESS = "Customize by your end and Configure your settings ..."
+MESS = "Customize settings ..."
 
 @gf.on(events.NewMessage(incoming=True, pattern='/settings'))
 async def settings_command(event):
@@ -858,18 +867,29 @@ async def settings_command(event):
     await send_settings_message(event.chat_id, user_id)
 
 async def send_settings_message(chat_id, user_id):
-    
-    # Define the rest of the buttons
     buttons = [
         [Button.inline("💀 Forward to Chat", b'setchat'), Button.inline("✏️ Set Rename Tag", b'setrename')],
         [Button.inline("🔆 Set Caption", b'setcaption'), Button.inline("💠 Replace Words", b'setreplacement')],
-        [Button.inline("‼️ Remove Words", b'delete'), Button.inline("♻️ Reset", b'reset')],
-        [Button.inline("🎗️ Session Login", b'addsession'), Button.inline("⛔ Logout", b'logout')],
+        [Button.inline("‼️ Remove Words 🗑️", b'delete')],
         [Button.inline("🖼️ Set Thumbnail", b'setthumb'), Button.inline("🧲 Remove Thumbnail", b'remthumb')],
-        [Button.inline("🗂️ PDF Wtmrk", b'pdfwt'), Button.inline("🎥 Video Wtmrk", b'watermark')],
-        [Button.inline("📤 Upload Method", b'uploadmethod')],  # Include the dynamic Fast DL button
-        [Button.url("💞 Contact Owner 🦋", "https://t.me/GeniusJunctionX")]
+        [Button.inline("📤 Upload Method", b'uploadmethod'), Button.inline("⛔ Logout", b'logout')],
+        [Button.inline("♻️ Reset All Settings 🗑️", b'reset')],
+        [Button.url("💞 Contact Owner 🦋", "https://t.me/Chosen_Onex_bot")]
     ]
+
+    await app.send_message(
+        chat_id,
+        text="⚙️ **Bot Settings Panel**",
+        reply_markup=Markup(buttons)
+    )
+
+
+    await app.send_message(
+        chat_id,
+        text="⚙️ **Bot Settings Panel**",
+        reply_markup=Markup(buttons)
+    )
+
 
     await gf.send_file(
         chat_id,
@@ -927,10 +947,6 @@ async def callback_query_handler(event):
         pending_photos[user_id] = True
         await event.respond("📸 Send the **photo** you want to use as your custom thumbnail.")
 
-    elif data == 'pdfwt':
-        await event.respond("🔒 PDF watermarking is available for **Pro+ Plan** users.\n\n👉 Contact [@GeniusJunctionX](https://t.me/GeniusJunctionX) to upgrade.")
-
-
     elif event.data == b'uploadmethod':
         # Retrieve the user's current upload method (default to Pyrogram)
         user_data = collection.find_one({'user_id': user_id})
@@ -940,10 +956,10 @@ async def callback_query_handler(event):
 
         # Display the buttons for selecting the upload method
         buttons = [
-            [Button.inline(f"Pyrogram v2{pyrogram_check}", b'pyrogram')],
-            [Button.inline(f"II_LevelUP_II v1 ⚡{telethon_check}", b'telethon')]
+            [Button.inline(f"II_LevelUP_II v1 ⚡{pyrogram_check}", b'pyrogram')],
+            [Button.inline(f"⚠️ Coming soon V2 {telethon_check}", b'telethon')]
         ]
-        await event.edit("Choose your preferred upload method:\n\n__**Note:** **II_LevelUP_II ⚡**, built on Telethon(base), by @II_LevelUP_II still in beta.__", buttons=buttons)
+        await event.edit("Choose your preferred upload method:\n\n__**Note:** **II_LevelUP_II v2 ⚡**, built on Telethon(base), by @II_LevelUP_II still in beta.__", buttons=buttons)
 
     elif event.data == b'pyrogram':
         save_user_upload_method(user_id, "Pyrogram")
@@ -951,7 +967,7 @@ async def callback_query_handler(event):
 
     elif event.data == b'telethon':
         save_user_upload_method(user_id, "Telethon")
-        await event.edit("Upload method set to **II_LevelUP_II ⚡\n\nThanks for choosing this library as it will help me to analyze the error raise issues on github.** ✅")        
+        await event.edit("Upload method set to **II_LevelUP_II V2 ⚡ \n\n Use V1 V2 is just Testing purpose**")        
         
     elif event.data == b'reset':
         try:
