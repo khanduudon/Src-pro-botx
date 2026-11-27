@@ -205,33 +205,48 @@ def video_metadata(file):
 def hhmmss(seconds):
     return time.strftime('%H:%M:%S',time.gmtime(seconds))
 
+
 async def screenshot(video, duration, sender):
-    if os.path.exists(f'{sender}.jpg'):
-        return f'{sender}.jpg'
-    time_stamp = hhmmss(int(duration)/2)
-    out = dt.now().isoformat("_", "seconds") + ".jpg"
-    cmd = ["ffmpeg",
-           "-ss",
-           f"{time_stamp}", 
-           "-i",
-           f"{video}",
-           "-frames:v",
-           "1", 
-           f"{out}",
-           "-y"
-          ]
-    process = await asyncio.create_subprocess_exec(
-        *cmd,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE
-    )
-    stdout, stderr = await process.communicate()
-    x = stderr.decode().strip()
-    y = stdout.decode().strip()
-    if os.path.isfile(out):
-        return out
-    else:
-        None  
+    thumb_path = f"{sender}.jpg"
+
+    try:
+        if os.path.exists(thumb_path):
+            return thumb_path
+
+        if not os.path.exists(video):
+            return None
+
+        time_stamp = hhmmss(int(duration) // 2)
+        out = dt.now().strftime("%Y%m%d_%H%M%S_%f") + ".jpg"
+
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-ss", time_stamp,
+            "-i", video,
+            "-frames:v", "1",
+            "-q:v", "2",
+            out
+        ]
+
+        process = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+
+        stdout, stderr = await process.communicate()
+
+        if process.returncode == 0 and os.path.isfile(out):
+            return out
+
+        print(f"Screenshot FFmpeg error: {stderr.decode(errors='ignore')}")
+        return None
+
+    except Exception as e:
+        print(f"Screenshot error: {e}")
+        return None
+
 last_update_time = time.time()
 async def progress_callback(current, total, progress_message):
     percent = (current / total) * 100
