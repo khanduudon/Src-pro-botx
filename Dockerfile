@@ -3,7 +3,7 @@ FROM python:3.10-slim-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
-ENV PATH="/usr/bin:/usr/local/bin:${PATH}"
+ENV PATH="/usr/local/bin:/usr/bin:/bin:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
@@ -12,7 +12,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     bash \
     ca-certificates \
-    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -24,7 +23,7 @@ RUN pip install --no-cache-dir --upgrade pip wheel && \
 
 COPY . .
 
-RUN ffmpeg -version && ffprobe -version
+RUN which ffmpeg && ffmpeg -version && ffprobe -version
 
 EXPOSE 5000
 
